@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: seekr-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - SEEKR_DB_PATH=/app/data/seekr.db
+      - SEEKR_LOG_LEVEL=INFO
+      - SEEKR_CACHE_SIZE=256
+    volumes:
+      - seekr_data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: seekr-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  seekr_data:
